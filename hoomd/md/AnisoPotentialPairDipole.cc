@@ -27,8 +27,8 @@ inline void export_AnisoPotentialPair<EvaluatorPairDipole>(pybind11::module& m,
         .def(pybind11::init<std::shared_ptr<SystemDefinition>, std::shared_ptr<NeighborList>>())
         .def("setParams", &AnisoPotentialPair<EvaluatorPairDipole>::setParamsPython)
         .def("getParams", &AnisoPotentialPair<EvaluatorPairDipole>::getParamsPython)
-        .def("setMu", &AnisoPotentialPair<EvaluatorPairDipole>::setShapePython)
-        .def("getMu", &AnisoPotentialPair<EvaluatorPairDipole>::getShapePython)
+        .def("setDipoleParams", &AnisoPotentialPair<EvaluatorPairDipole>::setShapePython)
+        .def("getDipoleParams", &AnisoPotentialPair<EvaluatorPairDipole>::getShapePython)
         .def("setRCut", &AnisoPotentialPair<EvaluatorPairDipole>::setRCutPython)
         .def("getRCut", &AnisoPotentialPair<EvaluatorPairDipole>::getRCut)
         .def_property("mode",

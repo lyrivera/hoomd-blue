@@ -89,6 +89,7 @@ class EvaluatorPairDipole
     struct shape_type
         {
         vec3<Scalar> mu;
+        bool ignore_rotations;
 
         //! Load dynamic data members into shared memory and increase pointer
         /*! \param ptr Pointer to load data to (will be incremented)
@@ -98,21 +99,26 @@ class EvaluatorPairDipole
 
         HOSTDEVICE void allocate_shared(char*& ptr, unsigned int& available_bytes) const { }
 
-        HOSTDEVICE shape_type() : mu {0, 0, 0} { }
+        HOSTDEVICE shape_type() : mu {0, 0, 0}, ignore_rotations(false) { }
 
 #ifndef __HIPCC__
 
-        shape_type(vec3<Scalar> mu_, bool managed = false) : mu(mu_) { }
+        shape_type(vec3<Scalar> mu_, bool ignore_rotations_, bool managed = false) :
+            mu(mu_), ignore_rotations(ignore_rotations_){ }
 
-        shape_type(pybind11::object mu_obj, bool managed)
+        shape_type(pybind11::dict shape, bool managed)
             {
-            auto mu_ = (pybind11::tuple)mu_obj;
+            auto mu_ = shape["mu"].cast<pybind11::tuple>();
             mu = vec3<Scalar>(mu_[0].cast<Scalar>(), mu_[1].cast<Scalar>(), mu_[2].cast<Scalar>());
+            ignore_rotations = shape["ignore_rotations"].cast<bool>();
             }
 
         pybind11::object toPython()
             {
-            return pybind11::make_tuple(mu.x, mu.y, mu.z);
+            pybind11::dict ret;
+            ret["mu"] = pybind11::make_tuple(mu.x, mu.y, mu.z);
+            ret["ignore_rotations"] = ignore_rotations;
+            return ret;
             }
 #endif // __HIPCC__
 
@@ -137,7 +143,8 @@ class EvaluatorPairDipole
                                    Scalar _rcutsq,
                                    const param_type& _params)
         : dr(_dr), rcutsq(_rcutsq), q_i(0), q_j(0), quat_i(_quat_i), quat_j(_quat_j),
-          mu_i {0, 0, 0}, mu_j {0, 0, 0}, A(_params.A), kappa(_params.kappa)
+          mu_i {0, 0, 0}, mu_j {0, 0, 0}, A(_params.A), kappa(_params.kappa),
+          ignore_rotations_i(false), ignore_rotations_j(false)
         {
         }
 
@@ -173,6 +180,8 @@ class EvaluatorPairDipole
         {
         mu_i = shapei->mu;
         mu_j = shapej->mu;
+        ignore_rotations_i = shapei->ignore_rotations;
+        ignore_rotations_j = shapej->ignore_rotations;
         }
 
     //! Accept the optional tags
@@ -220,8 +229,25 @@ class EvaluatorPairDipole
 
         // convert dipole vector in the body frame of each particle to space
         // frame
-        vec3<Scalar> p_i = rotate(quat<Scalar>(quat_i), mu_i);
-        vec3<Scalar> p_j = rotate(quat<Scalar>(quat_j), mu_j);
+        vec3<Scalar> p_i;
+        if (ignore_rotations_i)
+            {
+            p_i = mu_i;
+            }
+        else
+            {
+            p_i = rotate(quat<Scalar>(quat_i), mu_i);
+            }
+
+        vec3<Scalar> p_j;
+        if (ignore_rotations_j)
+            {
+            p_j = mu_j;
+            }
+        else
+            {
+            p_j = rotate(quat<Scalar>(quat_j), mu_j);
+            }
 
         vec3<Scalar> f;
         vec3<Scalar> t_i;
@@ -342,6 +368,8 @@ class EvaluatorPairDipole
     vec3<Scalar> mu_j;      /// Magnetic moment for jth particle
     Scalar A;
     Scalar kappa;
+    bool ignore_rotations_i;
+    bool ignore_rotations_j;
     // const param_type &params;   //!< The pair potential parameters
     };
 

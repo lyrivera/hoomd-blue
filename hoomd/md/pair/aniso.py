@@ -139,10 +139,14 @@ class Dipole(AnisotropicPair):
             "particle_types",
             TypeParameterDict(A=float, kappa=float, len_keys=2),
         )
-        mu = TypeParameter(
-            "mu", "particle_types", TypeParameterDict((float, float, float), len_keys=1)
+        dipole_params = TypeParameter(
+            "dipole_params",
+            "particle_types",
+            TypeParameterDict(
+                mu =(float, float, float),
+                ignore_rotations=False, len_keys=1)
         )
-        self._extend_typeparam((params, mu))
+        self._extend_typeparam((params, dipole_params))
 
 
 class YLZ(AnisotropicPair):
