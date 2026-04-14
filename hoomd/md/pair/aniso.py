@@ -117,14 +117,21 @@ class Dipole(AnisotropicPair):
         Type: `TypeParameter` [`tuple` [``particle_type``, ``particle_type``],
         `dict`]
 
-    .. py:attribute:: mu
+    .. py:attribute:: dipole_params
 
-        :math:`\mu` - the magnetic magnitude of the particle local reference
-        frame as a tuple (i.e. :math:`(\mu_x, \mu_y, \mu_z)`)
-        :math:`[\mathrm{charge} \cdot \mathrm{length}]`.
+        The dipole moment parameters. The dictionary has the following
+        keys:
 
-        Type: `TypeParameter` [``particle_type``, `tuple` [`float`, `float`,
-        `float` ]]
+        * ``mu`` (`tuple` [`float`, `float`, `float`], **required**) - The
+          magnetic or electric dipole moment vector of the particle in the local
+          reference frame, specified as :math:`(\mu_x, \mu_y, \mu_z)`
+          :math:`[\mathrm{charge} \cdot \mathrm{length}]`.
+        * ``ignore_rotations`` (`bool`, **optional**) - When `True`, dipole moments
+          are frozen in the global reference frame and do not rotate with their
+          host particles. Useful for modeling strong external magnetic or electric
+          fields, or decoupling moment and rotational dynamics. Defaults to `False`.
+
+        Type: `TypeParameter` [``particle_type``, `dict`]
     """
 
     _cpp_class_name = "AnisoPotentialPairDipole"
