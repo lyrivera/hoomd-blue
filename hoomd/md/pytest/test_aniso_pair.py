@@ -223,13 +223,14 @@ def _valid_params(particle_types=["A", "B"]):
             else:
                 tp_spec = {type_key: spec for type_key, spec in zip(type_keys, values)}
             type_parameters_dicts[name] = tp_spec
+            print(type_parameters_dicts)
         return type_parameters_dicts
 
     valid_params_list = []
 
     dipole_arg_dict = {
         "params": ({"A": [0.5, 1.5, 3.47], "kappa": [4.0, 1.2, 0.3]}, 2),
-        "mu": ([(1.0, 0, 0), (0.5, 0, 0)], 1),
+        "dipole_params": ({"mu": [(1.0, 0, 0), (0.5, 0, 0)], "ignore_rotations": [True, False]}, 1),
     }
 
     valid_params_list.append(
