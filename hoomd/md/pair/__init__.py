@@ -161,6 +161,7 @@ from .pair import (
     TWF,
     LJGauss,
     WangFrenkel,
+    Steric,
 )
 
 __all__ = [
@@ -188,6 +189,7 @@ __all__ = [
     "Morse",
     "Pair",
     "ReactionField",
+    "Steric",
     "Table",
     "WangFrenkel",
     "Yukawa",

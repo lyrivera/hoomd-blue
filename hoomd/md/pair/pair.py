@@ -483,7 +483,7 @@ class Yukawa(Pair):
     .. math::
 
         U(r) = \varepsilon \frac{ \exp \left(
-               -\kappa r \right) }{r}
+                -\kappa r \right) }{r}
 
     Example::
 
@@ -522,6 +522,70 @@ class Yukawa(Pair):
             "params",
             "particle_types",
             TypeParameterDict(kappa=float, epsilon=float, len_keys=2),
+        )
+        self._add_typeparam(params)
+
+
+class Steric(Pair):
+    r"""Steric pair force for polymer brush/ligand layer interactions.
+
+    Args:
+        nlist (hoomd.md.nlist.NeighborList): Neighbor list.
+        default_r_cut (float): Default cutoff radius :math:`[\mathrm{length}]`.
+        default_r_on (float): Default turn-on radius :math:`[\mathrm{length}]`.
+        mode (str): Energy shifting/smoothing mode.
+
+    `Steric` computes the steric pair force on every particle in the
+    simulation state:
+
+    .. math::
+        U(r) = \varepsilon \left[ 2 - \frac{r}{\delta} \ln\left(\frac{2(a+\delta)}{r}\right) - \frac{r-2a}{\delta} \right]
+        for \f$ r \leq 2(a+\delta) \f$, and \f$ U(r) = 0 \f$ for \f$ r > 2(a+\delta) \f$.
+        where \f$ \varepsilon = 0.5 k T \lambda \f$ (effective energy scale),
+              \f$ \delta \f$ = steric layer thickness,
+              \f$ a \f$ = particle radius,
+              \f$ r \f$ = interparticle distance.
+
+    Example::
+
+        nl = nlist.Cell()
+        steric = pair.Steric(default_r_cut=3.0, nlist=nl)
+        steric.params[("A", "A")] = {"epsilon": 1.0, "delta": 1.0, "radius": 1.0}
+        steric.r_cut[("A", "B")] = 3.0
+
+    {inherited}
+
+
+    **Members defined in** `Steric`:
+
+    .. py:attribute:: params
+
+        The steric potential parameters. The dictionary has the following
+        keys:
+
+        * ``epsilon`` (`float`, **required**) - energy parameter
+          :math:`\varepsilon` :math:`[\mathrm{energy}]`
+        * ``delta`` (`float`, **required**) - steric layer thickness
+          :math:`\delta` :math:`[\mathrm{length}]`
+        * ``radius`` (`float`, **required**) - particle radius
+          :math:`a` :math:`[\mathrm{length}]`
+
+        Type: `TypeParameter` [`tuple` [``particle_type``, ``particle_type``],
+        `dict`]
+    """
+
+    _cpp_class_name = "PotentialPairSteric"
+    __doc__ = inspect.cleandoc(__doc__).replace(
+        "{inherited}", inspect.cleandoc(Pair._doc_inherited)
+    )
+    _accepted_modes = ("none",)
+
+    def __init__(self, nlist, default_r_cut=None, default_r_on=0.0, mode="none"):
+        super().__init__(nlist, default_r_cut, default_r_on, mode)
+        params = TypeParameter(
+            "params",
+            "particle_types",
+            TypeParameterDict(epsilon=float, delta=float, radius=float, len_keys=2),
         )
         self._add_typeparam(params)
 

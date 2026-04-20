@@ -717,7 +717,21 @@ def _valid_params(particle_types=["A", "B"]):
     }
     twf_valid_param_dicts = _make_valid_param_dicts(twf_arg_dict)
     valid_params_list.append(
-        paramtuple(hoomd.md.pair.TWF, dict(zip(combos, twf_valid_param_dicts)), {})
+        paramtuple(
+            hoomd.md.pair.TWF, dict(zip(combos, twf_valid_param_dicts)), {}
+        )
+    )
+
+    steric_arg_dict = {
+        "epsilon": [0.5, 1.0, 1.5],
+        "delta": [0.5, 1.0, 1.5],
+        "radius": [0.5, 1.0, 1.5],
+    }
+    steric_valid_param_dicts = _make_valid_param_dicts(steric_arg_dict)
+    valid_params_list.append(
+        paramtuple(
+            hoomd.md.pair.Steric, dict(zip(combos, steric_valid_param_dicts)), {}
+        )
     )
 
     ljgauss_arg_dict = {"r0": [1.8], "epsilon": [2.0], "sigma": [0.02]}

@@ -575,30 +575,31 @@ foreach(_evaluator ${_dpdthermo_evaluators})
 endforeach()
 
 set(_pair_evaluators Buckingham
-                     LJ
-                     LJ1208
-                     LJ0804
-                     Gauss
-                     ExpandedLJ
-                     ExpandedMie
-                     Yukawa
-                     Ewald
-                     Morse
-                     ConservativeDPD
-                     Moliere
-                     ZBL
-                     Mie
-                     ReactionField
-                     DLVO
-                     Fourier
-                     OPP
-                     TWF
-                     LJGauss
-                     ForceShiftedLJ
-                     Table
-                     ExpandedGaussian
-                     WangFrenkel
-                     Zetterling)
+                      LJ
+                      LJ1208
+                      LJ0804
+                      Gauss
+                      ExpandedLJ
+                      ExpandedMie
+                      Yukawa
+                      Ewald
+                      Morse
+                      ConservativeDPD
+                      Moliere
+                      ZBL
+                      Mie
+                      ReactionField
+                      DLVO
+                      Fourier
+                      OPP
+                      TWF
+                      LJGauss
+                      ForceShiftedLJ
+                      Table
+                      ExpandedGaussian
+                      WangFrenkel
+                      Zetterling
+                      Steric)
 
 
 foreach(_evaluator ${_pair_evaluators})

@@ -68,6 +68,7 @@ void export_PotentialPairForceShiftedLJ(pybind11::module& m);
 void export_PotentialPairTable(pybind11::module& m);
 void export_PotentialPairWangFrenkel(pybind11::module& m);
 void export_PotentialPairZetterling(pybind11::module& m);
+void export_PotentialPairSteric(pybind11::module& m);
 
 void export_AnisoPotentialPairALJ2D(pybind11::module& m);
 void export_AnisoPotentialPairALJ3D(pybind11::module& m);
@@ -383,6 +384,7 @@ PYBIND11_MODULE(_md, m)
     export_PotentialPairTable(m);
     export_PotentialPairWangFrenkel(m);
     export_PotentialPairZetterling(m);
+    export_PotentialPairSteric(m);
 
     export_AlchemicalMDParticles(m);
 
