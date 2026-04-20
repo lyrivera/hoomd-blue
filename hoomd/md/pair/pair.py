@@ -539,12 +539,11 @@ class Steric(Pair):
     simulation state:
 
     .. math::
-        U(r) = \varepsilon \left[ 2 - \frac{r}{\delta} \ln\left(\frac{2(a+\delta)}{r}\right) - \frac{r-2a}{\delta} \right]
-        for \f$ r \leq 2(a+\delta) \f$, and \f$ U(r) = 0 \f$ for \f$ r > 2(a+\delta) \f$.
-        where \f$ \varepsilon = 0.5 k T \lambda \f$ (effective energy scale),
-              \f$ \delta \f$ = steric layer thickness,
-              \f$ a \f$ = particle radius,
-              \f$ r \f$ = interparticle distance.
+        U(r) = \begin{cases}
+            \varepsilon \left[ 2 - \frac{r}{\delta} \ln\left(\frac{2(a+\delta)}{r}\right) - \frac{r-2a}{\delta} \right]
+            &  r \leq 2(a+\delta)  \\
+            0 &  r > 2(a+\delta)
+            \end{cases}
 
     Example::
 
